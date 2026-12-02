@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f4c3a" />
+
+    <title>Hafiz Book Depo – Udhaar Manager</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a href="#dashboard" class="brand">
+          <div class="brand-mark">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+
+          <div class="brand-copy">
+            <b>Hafiz Book Depo</b>
+            <small>Udhaar Manager</small>
+          </div>
+        </a>
+
+        <nav id="nav" class="main-nav"></nav>
+
+        <div class="top-actions">
+          <div class="time-chip">
+            <span id="todayMeta">Loading date...</span>
+            <strong id="liveClock">--:--:-- --</strong>
+          </div>
+
+          <button class="theme" id="themeBtn" type="button">
+            <i class="fa-solid fa-moon"></i>
+            <span>Dark mode</span>
+          </button>
+
+          <button
+            class="header-security"
+            id="lockSettingsBtn"
+            type="button"
+            title="Change security PIN"
+          >
+            <i class="fa-solid fa-key"></i>
+            <span>Lock Settings</span>
+          </button>
+
+          <button
+            class="header-lock"
+            id="lockBtn"
+            type="button"
+            title="Lock software"
+          >
+            <i class="fa-solid fa-lock"></i>
+            <span>Lock</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="view" class="page-view"></main>
+
+      <nav class="mobile-dock" id="dock">
+        <a href="#dashboard" data-dock="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Home</span>
+        </a>
+
+        <a href="#udhaar" data-dock="udhaar">
+          <i class="fa-solid fa-plus"></i>
+          <span>Udhaar</span>
+        </a>
+
+        <a href="#payment" data-dock="payment">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Payment</span>
+        </a>
+
+        <a href="#customers" data-dock="customers">
+          <i class="fa-solid fa-users"></i>
+          <span>Customers</span>
+        </a>
+
+        <a href="#transactions" data-dock="transactions">
+          <i class="fa-solid fa-list-ul"></i>
+          <span>More</span>
+        </a>
+      </nav>
+    </div>
+
+    <dialog id="dlg"></dialog>
+
+    <script src="js/app.js"></script>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+
+        const date = now.toLocaleDateString("en-PK", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "Asia/Karachi",
+        });
+
+        const day = now.toLocaleDateString("en-US", {
+          weekday: "long",
+          timeZone: "Asia/Karachi",
+        });
+
+        const time = now.toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+          timeZone: "Asia/Karachi",
+        });
+
+        document.getElementById("todayMeta").textContent = `${day} · ${date}`;
+
+        document.getElementById("liveClock").textContent = time;
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      function updateMobileNav() {
+        const page = location.hash.slice(1).split("/")[0] || "dashboard";
+
+        document.querySelectorAll(".mobile-dock a").forEach((link) => {
+          const target = link.dataset.dock;
+
+          link.classList.toggle(
+            "active",
+            target === page ||
+              (target === "transactions" && ["reports"].includes(page)) ||
+              (target === "customers" && page === "ledger"),
+          );
+        });
+      }
+
+      window.addEventListener("hashchange", updateMobileNav);
+
+      updateMobileNav();
+    </script>
+  </body>
+</html>
